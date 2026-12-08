@@ -27,18 +27,18 @@ jobs:
         run: gradle assembleRelease --no-daemon
 
       - name: Rename
-        run: cp app/build/outputs/apk/release/app-release.apk MeetEat.apk
+        run: cp app/build/outputs/apk/release/app-release.apk EatMeat.apk
 
       - uses: actions/upload-artifact@v4
         with:
           name: MeetEat-apk
-          path: MeetEat.apk
+          path: EatMeat.apk
 
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: Meet & Eat for Android v1.0.${{ github.run_number }}
+          name: EatMeat for Android v1.0.${{ github.run_number }}
           body: |
-            Android app for Meet & Eat shopkeepers.
-            Download MeetEat.apk, tap it, allow install from this source, done.
-          files: MeetEat.apk
+            Android app for EatMeat shopkeepers.
+            Download EatMeat.apk, tap it, allow install from this source, done.
+          files: EatMeat.apk
