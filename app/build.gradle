@@ -1,11 +1,11 @@
 plugins { id 'com.android.application' }
 
 android {
-    namespace 'pk.meetneat.app'
+    namespace 'pk.eatmeat.app'
     compileSdk 34
 
     defaultConfig {
-        applicationId "pk.meetneat.app"
+        applicationId "pk.eatmeat.app"
         minSdk 24
         targetSdk 34
         versionCode 1
