@@ -1,0 +1,44 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.7
+
+      - name: Build
+        run: gradle assembleRelease --no-daemon
+
+      - name: Rename
+        run: cp app/build/outputs/apk/release/app-release.apk MeetEat.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MeetEat-apk
+          path: MeetEat.apk
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Meet & Eat for Android v1.0.${{ github.run_number }}
+          body: |
+            Android app for Meet & Eat shopkeepers.
+            Download MeetEat.apk, tap it, allow install from this source, done.
+          files: MeetEat.apk
