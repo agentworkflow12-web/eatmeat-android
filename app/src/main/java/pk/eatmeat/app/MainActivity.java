@@ -20,9 +20,9 @@ import android.webkit.WebViewClient;
  */
 public class MainActivity extends Activity {
 
-    private static final String START_URL = "https://app.eatmeat.online/";
+    private static final String START_URL = "https://eatmeat.online/app/";
     private static final String[] OWN_HOSTS = {
-            "app.eatmeat.online",
+            "eatmeat.online",
             "eatmeat.online",
             "api.eatmeat.online"
     };
